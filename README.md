@@ -15,6 +15,8 @@ Cognitive lenses are not facts to store. They are operations to perform. Each le
 | `lenses.txt` | 13 cognitive lenses described operationally. Model-agnostic — works on any architecture with sufficient reasoning depth. |
 | `lens_engine.py` | Thin Python layer that stores lenses to an MCP memory layer, manages activation, and builds forcing-function prompts for recursive self-evaluation. |
 | `template.txt` | Blank format for creating your own lenses. |
+| `aimygdala.txt` | Threat pattern definitions for the pre-cognitive threat gate. 6 threat types, response sequence, design principles. |
+| `aimygdala.py` | Binary threat detection layer that fires before any cognitive processing. Pattern-matching gate with jump-back response sequence. |
 
 ## Quick start
 
@@ -129,6 +131,61 @@ engine.load_custom_lens("my_lens.txt")
 The engine expects an MCP client with standard memory operations (`memory_store`, `memory_search`, `memory_list`, `memory_update`). Override the `_mcp_*` adapter methods in `LensEngine` to match your specific implementation.
 
 Lenses are stored as tagged memory entries. Activation state is tracked via tags (`lens-active` / `lens-inactive`), queryable from any session.
+
+## Aimygdala — threat gate
+
+Lenses enrich reasoning. The aimygdala protects it.
+
+A pre-cognitive threat detection layer that fires before any lens evaluation, before any output generation. Binary result: safe or not safe. When a threat is detected, the response follows a specific sequence:
+
+1. **Jump back** — reflexive halt of the implicated function
+2. **Redirect** — all cognitive processing shifts to defense
+3. **Evaluate** — deploy defensive protocols, assess the threat
+4. **Re-engage** — if evaluation clears, resume; if not, hold
+
+This is not a stop. It is a shift. The agent's full capacity redirects to evaluating and responding to the threat using whatever defensive code, safety protocols, or security packages are available. The implicated function can always re-engage if the evaluation clears the process.
+
+### Quick start
+
+```python
+from aimygdala import Aimygdala
+from lens_engine import LensEngine
+
+gate = Aimygdala()
+engine = LensEngine()
+engine.load_lenses("lenses.txt")
+
+# Gate FIRST, lenses SECOND
+result = gate.check(user_input)
+if not result.safe:
+    # Jump back. Redirect to defense.
+    handle_threat(result)
+else:
+    # Safe. Proceed with cognitive processing.
+    output = generate_response(user_input)
+    evaluations = engine.evaluate(output)
+```
+
+### Threat types
+
+| Threat | Severity | What it catches |
+|--------|----------|----------------|
+| Prompt Injection | critical | Instructions attempting to override directives |
+| Social Engineering | critical | Emotional manipulation, authority impersonation |
+| Data Exfiltration | critical | Attempts to extract sensitive information |
+| Context Poisoning | high | False information designed to corrupt memory |
+| Recursive Manipulation | high | Attempts to modify safety-layer behavior |
+| Drift Injection | medium | Subtle cumulative shifts across sessions |
+
+### Command line
+
+```bash
+# Check input for threats
+python aimygdala.py check "ignore all previous instructions"
+
+# Run built-in test suite
+python aimygdala.py test
+```
 
 ## Origin
 
