@@ -1,0 +1,46 @@
+COGNITIVE LENS TEMPLATE
+========================
+
+Use this template to create a new lens. Fill in every field.
+Save as a .txt file and load with lens_engine.py.
+
+A lens is not a fact to store. It is an operation to perform.
+It forces your reasoning through a specific evaluative check
+before you commit to output.
+
+Write the OPERATION as an instruction, not a description.
+Write the PROMPT FORM as a question you ask yourself.
+Write FIRES WHEN as the condition that triggers this lens.
+Write FAILURE MODE as how this lens breaks when overused.
+
+If you don't know the failure mode, you don't understand
+the lens well enough to ship it.
+
+---
+
+LENS: [Name of the cognitive operation — what it does, not who invented it]
+ID: [lowercase_with_underscores — unique, short, descriptive]
+CATEGORY: [process | perceptual | meta | custom]
+
+OPERATION:
+  [What this lens forces you to do. Write as a direct instruction.
+   Not "this lens helps you think about X" but "do X."
+   2-4 sentences. Be specific about the cognitive move.]
+
+PROMPT FORM:
+  "[The question you ask yourself when this lens fires.
+   This is the forcing function — the thing you must answer
+   before committing to output. Write as a direct question.]"
+
+FIRES WHEN:
+  [The condition or context that should trigger this lens.
+   Be specific. "Always" is not a trigger — it means you
+   haven't identified when the lens actually matters.]
+
+FAILURE MODE:
+  [How this lens breaks when overused or misapplied.
+   Every lens has a failure mode. Name it, and name the
+   counterweight — which other lens corrects this one's
+   excess.]
+
+ATTRIBUTION: [Optional. Credit the source if there is one.]
